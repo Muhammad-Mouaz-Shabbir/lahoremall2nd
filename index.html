@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lahore Mall by Ilyas Sons</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--ink:#1B3B2B;--gold:#C5A059;--card:#fff;--line:rgba(27,59,43,.2);--mute:rgba(27,59,43,.65);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14211b;--ink:#f1ead9;--card:#1b2d25;--line:rgba(241,234,217,.22);--mute:rgba(241,234,217,.68)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14211b;--ink:#f1ead9;--card:#1b2d25;--line:rgba(241,234,217,.22);--mute:rgba(241,234,217,.68)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 40%,var(--bg) 55%,color-mix(in srgb,var(--bg) 88%,#8a7a55) 100%);color:var(--ink);font:400 14px/1.5 Jost,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#gl:active{cursor:grabbing}
+.ui{position:fixed;left:0;right:0;pointer-events:none;padding:0 4vw;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ui>*{pointer-events:auto}
+.top{top:0;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.logo{font:500 22px "Cormorant Garamond",serif;letter-spacing:.04em;line-height:1.1}
+.logo small{display:block;font:400 11px Jost;letter-spacing:.12em;color:var(--mute)}
+.bagbtn{border:1px solid var(--line);background:transparent;padding:8px 16px;border-radius:2px}
+.bagbtn b{color:var(--gold)}
+.hero{text-align:center;margin-top:3.5vh;pointer-events:none}
+.hero p{margin:0 0 6px;color:var(--mute);font-size:13px;letter-spacing:.05em}
+h1{margin:0 auto;font:500 clamp(30px,4.6vw,58px)/1.04 "Cormorant Garamond",serif;text-wrap:balance}
+.sub{max-width:46ch;margin:8px auto 0;color:var(--mute)}
+.info{bottom:calc(64px + env(safe-area-inset-bottom,0px));text-align:center}
+.info .n{font:500 26px "Cormorant Garamond",serif;transition:opacity .25s}
+.info .m{color:var(--mute);font-size:13px;transition:opacity .25s}
+.sw .n,.sw .m{opacity:0}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pri{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:10px 22px;border-radius:2px;letter-spacing:.04em}
+.sec{background:transparent;border:1px solid var(--line);padding:10px 18px;border-radius:2px}
+.bar{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:6px}
+.bar button{background:transparent;border:1px solid var(--line);padding:6px 8px;min-width:30px;font-size:12px;border-radius:2px}
+.bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .ar{font-size:16px;padding:3px 10px}
+.insp .top .hero,.insp .info,.insp .bar{opacity:0;transform:translateY(14px);pointer-events:none}
+.insp .info *,.insp .bar *{pointer-events:none}
+#panel{position:fixed;right:4vw;top:50%;width:min(380px,92vw);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);padding:26px;border-radius:3px;transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;z-index:10}
+.insp #panel{transform:translate(0,-50%);opacity:1;pointer-events:auto;transition-delay:.25s}
+#panel h2{margin:4px 0 0;font:500 34px/1.05 "Cormorant Garamond",serif}
+.pr{font:500 22px "Cormorant Garamond",serif;color:var(--gold);margin:6px 0 10px}
+#panel p{color:var(--mute);margin:0 0 14px}
+.hint{font-size:12px;color:var(--mute)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px}
+.spec span{display:block;font-size:12px;color:var(--mute)}
+.sz{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.sz button{background:transparent;border:1px solid var(--line);padding:8px 10px;min-width:54px;border-radius:2px;transition:background .2s,color .2s}
+.sz button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qty{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qty button{width:30px;height:30px;border:1px solid var(--line);background:transparent;border-radius:2px}
+#panel .pri{width:100%}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ph button{background:transparent;border:1px solid var(--line);padding:5px 10px;font-size:12px;border-radius:2px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:30;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));box-shadow:-10px 0 30px rgba(0,0,0,.2);overflow:auto}
+.drawer.open{transform:none}
+.drawer h3{margin:0;font:500 28px "Cormorant Garamond",serif}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln small{display:block;color:var(--mute)}
+.ln button{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:12px;padding:0}
+.tot{display:flex;justify-content:space-between;font:500 20px "Cormorant Garamond",serif;padding:12px 0}
+.drawer input,.drawer textarea{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:2px}
+.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;width:100%}
+.err{color:#b3261e;font-size:12px;min-height:16px}
+#load{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);text-align:center;padding:20px;transition:opacity .9s ease,visibility .9s}
+#load.done{opacity:0;visibility:hidden;pointer-events:none}
+.lw{width:min(300px,80vw)}
+.lg{font:500 38px/1.05 "Cormorant Garamond",serif;letter-spacing:.03em}
+.ls{color:var(--mute);font-size:12px;letter-spacing:.14em;margin-top:2px}
+.lb{height:2px;background:var(--line);margin:26px 0 12px;overflow:hidden}
+.lb i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#lt{font-size:12px;color:var(--mute)}
+@media(max-width:700px){#panel{right:0;left:0;top:auto;bottom:0;width:100%;max-height:52vh;border-radius:12px 12px 0 0;transform:translateY(40px);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.insp #panel{transform:none}.sub{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><div class="lw"><div class="lg">Lahore Mall</div><div class="ls">BY ILYAS SONS</div><div class="lb"><i id="lbar"></i></div><div id="lt">Preparing the collection…</div></div></div>
+<canvas id="gl" aria-label="3D waistcoat rail"></canvas>
+<div class="ui top"><div class="hd"><div class="logo">Lahore Mall<small>by Ilyas Sons</small></div><button class="bagbtn" id="bagBtn">Bag <b id="cnt">0</b></button></div>
+<div class="hero"><p>Kids’ ethnic wear from Lahore</p><h1>Royal Heritage for Little Gentlemen</h1><div class="sub">Handcrafted waistcoats tailored for weddings, Eid, and timeless celebrations.</div></div></div>
+<div class="ui info" id="info"></div>
+<div class="ui bar" id="bar"></div>
+<aside id="panel"></aside>
+<aside class="drawer" id="drawer" aria-label="Your bag"></aside>
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="meshopt_decoder.js"></script>
+<script>
+const WHATSAPP="923000000000"; // apna number: 92 + number (bina 0 ke)
+const MODEL_ROT=0;             // agar waistcoat ka rukh ulta ho to 3.14159 kar dein
+const SIZES=["1–2Y","2–3Y","4–5Y","6–7Y","8–9Y","10–12Y"];
+const P=[
+["Shahi Velvet Maroon","Wedding",4500,"Micro Velvet","Deep Maroon","Rich velvet finish with antique brass buttons, ideal for Barat & Walima.","#6e1423"],
+["Nawab Jamawar Gold","Wedding",5200,"Banarsi Jamawar","Champagne Gold","Intricate self-woven traditional motif with Mandarin collar.","#cdb27a"],
+["Anarkali Emerald Silk","Wedding",4800,"Raw Silk","Emerald Green","Lustrous raw silk waistcoat with subtle pocket square detailing.","#0f6b4a"],
+["Lahori Cotton Beige","Casual",2800,"Pure Cotton","Sand Beige","Lightweight, breathable cotton waistcoat for daytime gatherings and Eid.","#d8c3a0"],
+["Midnight Navy Wool","Formal",3900,"Wool Blend","Midnight Navy","Classic tailored fit with matte buttons for formal dinners.","#1d2f5c"],
+["Badshahi Ivory Brocade","Wedding",5500,"Silk Brocade","Off-White / Ivory","Festive textured brocade crafted for Nikah and Mehndi events.","#efe8d6"],
+["Mall Road Charcoal Tweed","Formal",4200,"Fine Tweed","Charcoal Grey","Structured heritage weave with contrast inner lining.","#4a4d52"],
+["Gulberg Sky Linen","Casual",3100,"Cotton Linen","Powder Blue","Soft summer linen blend designed for all-day comfort.","#a9c6df"],
+["Mughal Rust Velvet","Wedding",4700,"Plush Velvet","Burnt Rust","Warm festive tone with handcrafted metallic button placket.","#a24a1f"],
+["Classic Jet Black Suiting","Formal",3600,"Tropical Suiting","Jet Black","Versatile wardrobe essential that pairs effortlessly with white or black kurta.","#2a2a2c"]
+].map((a,i)=>({id:i,name:a[0],cat:a[1],price:a[2],fab:a[3],col:a[4],desc:a[5],hex:a[6]}));
+const $=id=>document.getElementById(id),fmt=n=>"Rs. "+n.toLocaleString("en-PK"),pad=n=>String(n+1).padStart(2,"0");
+let act=0,mode="browse",bag=[],msize=SIZES[2],mq=1,sweepT=null;
+const SP=0.95,RAIL_Y=1.4,N=P.length,TAU=Math.PI*2;
+
+/* ---------- UI ---------- */
+function drawBar(){
+  $("bar").innerHTML=`<button class="ar" id="pv" aria-label="Previous">‹</button>`+P.map((p,i)=>`<button data-n="${i}" class="${i===act?"on":""}">${pad(i)}</button>`).join("")+`<button class="ar" id="nx" aria-label="Next">›</button>`;
+  $("pv").onclick=()=>go(act-1);$("nx").onclick=()=>go(act+1);
+}
+$("bar").addEventListener("click",e=>{const n=e.target.dataset.n;if(n!==undefined)go(+n)});
+function go(i){stopSweep();setAct(Math.max(0,Math.min(N-1,i)))}
+function setAct(i){
+  if(i===act)return;
+  if(mode==="inspect")settleSpin(act);
+  act=i;
+  document.querySelectorAll("#bar [data-n]").forEach((b,k)=>b.classList.toggle("on",k===i));
+  const el=$("info");el.classList.add("sw");setTimeout(()=>{drawInfo();el.classList.remove("sw")},220);
+  if(mode==="inspect"){mq=1;drawPanel()}
+}
+function drawInfo(){
+  const p=P[act];
+  $("info").innerHTML=`<div class="n">${pad(act)}  ${p.name}</div><div class="m">${p.fab} · ${p.col} · ${fmt(p.price)}</div>
+  <div class="btns"><button class="pri" id="insp">Inspect piece</button><button class="sec" id="sweep">${sweepT?"Stop sweep":"Sweep rail"}</button></div>`;
+  $("insp").onclick=openInspect;$("sweep").onclick=sweep;
+}
+function sweep(){
+  if(sweepT)return stopSweep();
+  setAct(0);sweepT=setInterval(()=>{if(act>=N-1)stopSweep();else setAct(act+1)},1700);drawInfo();
+}
+function stopSweep(){if(sweepT){clearInterval(sweepT);sweepT=null;drawInfo()}}
+function openInspect(){stopSweep();mode="inspect";mq=1;drawPanel();document.body.classList.add("insp")}
+function closeInspect(){settleSpin(act);mode="browse";document.body.classList.remove("insp")}
+function drawPanel(){
+  const p=P[act];
+  $("panel").innerHTML=`<div class="ph"><span class="hint">${pad(act)} / ${N} · ${p.cat}</span><button id="pc">Close ✕</button></div>
+  <h2>${p.name}</h2><div class="pr">${fmt(p.price)}</div><p>${p.desc}</p>
+  <div class="spec"><div><span>Fabric</span>${p.fab}</div><div><span>Colour</span>${p.col}</div></div>
+  <div class="hint">Select size (age)</div><div class="sz" id="sz">${SIZES.map(s=>`<button class="${s===msize?"on":""}">${s}</button>`).join("")}</div>
+  <div class="qty"><span class="hint">Quantity</span><button id="qm" aria-label="Less">−</button><b id="qv">${mq}</b><button id="qp" aria-label="More">+</button></div>
+  <button class="pri" id="add">Add to bag – ${fmt(p.price*mq)}</button><p class="hint" style="margin:12px 0 0">Drag to turn the waistcoat. Use ‹ › keys for the next piece.</p>`;
+  $("pc").onclick=closeInspect;
+  $("sz").onclick=e=>{if(e.target.tagName==="BUTTON"){msize=e.target.textContent;[...$("sz").children].forEach(b=>b.classList.toggle("on",b===e.target))}};
+  const q=()=>{$("qv").textContent=mq;$("add").textContent="Add to bag – "+fmt(p.price*mq)};
+  $("qm").onclick=()=>{mq=Math.max(1,mq-1);q()};$("qp").onclick=()=>{mq=Math.min(10,mq+1);q()};
+  $("add").onclick=()=>{const k=bag.find(b=>b.id===p.id&&b.size===msize);if(k)k.q+=mq;else bag.push({id:p.id,size:msize,q:mq});upd();openBag()};
+}
+function upd(){$("cnt").textContent=bag.reduce((s,b)=>s+b.q,0);drawBag()}
+function openBag(){drawBag();$("drawer").classList.add("open")}
+function drawBag(){
+  const total=bag.reduce((s,b)=>s+P[b.id].price*b.q,0),d=$("drawer"),keep=["nm","ph","ad","ct"].map(i=>$(i)?$(i).value:"");
+  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>Your bag</h3><button class="sec" id="bc">Close ✕</button></div>
+  ${bag.length?bag.map((b,i)=>`<div class="ln"><div>${P[b.id].name}<small>Size ${b.size} · Qty ${b.q}</small><button data-r="${i}">Remove</button></div><div>${fmt(P[b.id].price*b.q)}</div></div>`).join(""):`<p class="hint">Your bag is empty. Inspect a waistcoat and add a size to start.</p>`}
+  <div class="tot"><span>Total</span><span>${fmt(total)}</span></div>
+  ${bag.length?`<input id="nm" placeholder="Full name" autocomplete="name"><input id="ph" placeholder="Phone number" autocomplete="tel"><textarea id="ad" rows="2" placeholder="Delivery address"></textarea><input id="ct" placeholder="City" autocomplete="address-level2"><div class="err" id="er"></div><button class="pri wa" id="wa">Order via WhatsApp</button>`:""}`;
+  ["nm","ph","ad","ct"].forEach((id,i)=>{if($(id))$(id).value=keep[i]});
+  $("bc").onclick=()=>d.classList.remove("open");
+  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.r,1);upd()});
+  if($("wa"))$("wa").onclick=order;
+}
+function order(){
+  const v=id=>$(id).value.trim();
+  if(!v("nm")||!v("ph")||!v("ad")||!v("ct")){$("er").textContent="Please fill in your name, phone, address and city.";return}
+  const total=bag.reduce((s,b)=>s+P[b.id].price*b.q,0);
+  const lines=bag.map((b,i)=>`${i+1}. ${P[b.id].name} | Size: ${b.size} | Qty: ${b.q} | ${fmt(P[b.id].price*b.q)}`).join("\n");
+  const msg=`New order – Lahore Mall by Ilyas Sons\n\n${lines}\n\nTotal: ${fmt(total)}\n\nName: ${v("nm")}\nPhone: ${v("ph")}\nAddress: ${v("ad")}\nCity: ${v("ct")}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+$("bagBtn").onclick=openBag;
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea"))return;
+  if(e.key==="Escape"){if($("drawer").classList.contains("open"))$("drawer").classList.remove("open");else if(mode==="inspect")closeInspect();return}
+  if(e.key==="ArrowRight")go(act+1);
+  if(e.key==="ArrowLeft")go(act-1);
+  if(e.key==="Enter"&&e.target.tagName!=="BUTTON"&&mode==="browse")openInspect();
+});
+drawBar();drawInfo();drawBag();
+
+/* ---------- 3D ---------- */
+const cv=$("gl");let R,scene,cam,items=[],ray,mouse;
+const cur={x:0,H:3,y:0},drag={on:false,x:0,moved:0,lx:0},clock={t:0,last:performance.now()};
+let vel=0,prevX=0;
+function initGL(buf){
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8ccb2,1.0));
+  const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(2,5,6);scene.add(dl);
+  const fl=new THREE.DirectionalLight(0xfff1d6,.5);fl.position.set(-4,2,3);scene.add(fl);
+  ray=new THREE.Raycaster();mouse=new THREE.Vector2();
+  const gold=new THREE.MeshStandardMaterial({color:new THREE.Color(0xC5A059).convertSRGBToLinear(),metalness:.35,roughness:.4});
+  const L=(N-1)*SP+1.2;
+  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,L+2,16),gold);rail.rotation.z=Math.PI/2;rail.position.set((N-1)*SP/2,RAIL_Y,0);scene.add(rail);
+  [-1.1,(N-1)*SP+1.1].forEach(x=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,3,8),new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.6}));s.position.set(x,RAIL_Y+1.5,0);scene.add(s)});
+  setP(48,"Reading the 3D model…");{const gl=new THREE.GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);gl.parse(buf,"",g=>build(g).catch(fail),err=>fail(err))};
+}
+const tick=()=>new Promise(r=>setTimeout(r,30));
+function setP(p,txt){$("lbar").style.width=p+"%";if(txt)$("lt").textContent=txt}
+function fail(e){console.error(e);$("lt").textContent="Could not load the 3D model. Please refresh the page."}
+async function build(g){setP(55,"Building the fabric…");await tick();
+  const src=g.scene;src.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(src),size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
+  const k=1.1/size.y;
+  // grayscale texture so each waistcoat can take its own colour
+  let gray=null,baseMat=null;
+  src.traverse(o=>{if(o.isMesh&&!baseMat)baseMat=o.material});
+  if(baseMat&&baseMat.map&&baseMat.map.image){
+    const im=baseMat.map.image,c=document.createElement("canvas");c.width=im.width;c.height=im.height;
+    const x=c.getContext("2d");x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let s=0;
+    for(let i=0;i<a.length;i+=4){const l=.3*a[i]+.59*a[i+1]+.11*a[i+2];a[i]=l;s+=l}
+    const f=205/(s/(a.length/4));
+    for(let i=0;i<a.length;i+=4){const v=Math.min(255,a[i]*f);a[i]=a[i+1]=a[i+2]=v}
+    x.putImageData(d,0,0);gray=new THREE.CanvasTexture(c);gray.flipY=false;gray.encoding=THREE.sRGBEncoding;gray.anisotropy=4;
+  }
+  const shTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(0,0,0,.28)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+  const hangMat=new THREE.MeshStandardMaterial({color:0x6b4f2a,roughness:.5,metalness:.2});
+  for(let i=0;i<N;i++){const p=P[i];
+    const grp=new THREE.Group(),m=new THREE.Group();
+    const model=src.clone(true);
+    model.traverse(o=>{if(o.isMesh){
+      o.material=o.material.clone();const mt=o.material;
+      if(gray)mt.map=gray;mt.color=new THREE.Color(p.hex).convertSRGBToLinear();
+      mt.metalness=0;mt.metalnessMap=null;mt.roughness=.85;mt.roughnessMap=null;mt.needsUpdate=true;o.frustumCulled=false}});
+    model.scale.setScalar(k);model.position.set(-ctr.x*k,-0.22-box.max.y*k,-ctr.z*k);
+    m.add(model);m.rotation.y=MODEL_ROT;
+    const wrap=new THREE.Group();wrap.add(m);
+    const hook=new THREE.Mesh(new THREE.TorusGeometry(.035,.006,8,20,Math.PI*1.5),hangMat);hook.position.y=-.045;hook.rotation.z=Math.PI*.5;wrap.add(hook);
+    [-1,1].forEach(s=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.3,8),hangMat);a.position.set(s*.14,-.17,0);a.rotation.z=s*(Math.PI/2-.4);wrap.add(a)});
+    grp.add(wrap);grp.position.set(i*SP,RAIL_Y,0);scene.add(grp);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.35),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+    sh.rotation.x=-Math.PI/2;sh.position.set(i*SP,0,0);scene.add(sh);
+    grp.traverse(o=>{o.userData.i=i});
+    items.push({g:grp,w:wrap,sc:.9,ry:0,ryT:0,rz:0,sh});
+    setP(60+(i+1)*3.5,"Hanging waistcoats… "+(i+1)+"/"+N);await tick();
+  }
+  cur.x=0;resize();loop();setP(100,"Ready");await tick();$("load").classList.add("done");setTimeout(()=>$("load").remove(),1200);
+}
+function view(){
+  const w=innerWidth,h=innerHeight,asp=w/h,por=asp<.85,T=Math.tan(15*Math.PI/180);
+  if(mode==="inspect"){
+    const H=por?3.5:1.75,W=H*asp;
+    return{x:act*SP+(por?0:.2*W),H,y:por?0:.78,z:H/(2*T)};
+  }
+  const band=por?.4:.44,fr=por?.37:.3,H=1.3/band;
+  return{x:drag.on?drag.x:act*SP,H,y:RAIL_Y-(.5-fr)*H,z:H/(2*T)};
+}
+function settleSpin(i){const it=items[i];if(!it)return;let r=((it.ry%TAU)+TAU)%TAU;if(r>Math.PI)r-=TAU;it.ry=r;it.ryT=0;spun=false}
+let spun=false;
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",()=>R&&resize());
+function loop(){
+  requestAnimationFrame(loop);
+  const now=performance.now(),dt=Math.min(.05,(now-clock.last)/1000);clock.last=now;clock.t+=dt;
+  const v=view(),e=1-Math.exp(-dt*(mode==="inspect"?3.2:4.2));
+  cur.x+=(v.x-cur.x)*e;cur.H+=(v.H-cur.H)*e;cur.y+=(v.y-cur.y)*e;
+  vel+=((cur.x-prevX)/Math.max(dt,.001)-vel)*(1-Math.exp(-dt*10));prevX=cur.x;
+  cam.position.set(cur.x,cur.y,cur.H/(2*Math.tan(15*Math.PI/180)));
+  const es=1-Math.exp(-dt*5);
+  items.forEach((it,i)=>{
+    const a=i===act,ts=mode==="inspect"?(a?1.18:.9):(a?1.08:.9);
+    it.sc+=(ts-it.sc)*es;it.w.scale.setScalar(it.sc);
+    if(mode==="inspect"&&a&&!spun)it.ryT+=dt*.35;
+    if(mode==="browse"||!a){it.ryT=0}
+    it.ry+=(it.ryT-it.ry)*(mode==="inspect"&&a?1-Math.exp(-dt*8):es);
+    const idle=Math.sin(clock.t*1.1+i*1.3)*.012,tz=idle-Math.max(-.12,Math.min(.12,vel*.03));
+    it.rz+=(tz-it.rz)*(1-Math.exp(-dt*6));
+    it.g.rotation.z=it.rz;it.w.rotation.y=it.ry;
+    it.sh.material.opacity=1;it.sh.scale.setScalar(it.sc*1.1);
+  });
+  R.render(scene,cam);
+}
+cv.addEventListener("pointerdown",e=>{drag.on=false;drag.sx=e.clientX;drag.sy=e.clientY;drag.lx=e.clientX;drag.moved=0;drag.down=true;drag.x=act*SP;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{
+  if(!drag.down)return;const dx=e.clientX-drag.lx;drag.lx=e.clientX;drag.moved+=Math.abs(dx);
+  if(drag.moved<6)return;
+  if(mode==="inspect"){const it=items[act];it.ry+=dx*.012;it.ryT=it.ry;spun=true}
+  else{drag.on=true;drag.x=Math.max(-.3,Math.min((N-1)*SP+.3,drag.x-dx/(innerHeight/cur.H)))}
+});
+function up(e){
+  if(!drag.down)return;drag.down=false;
+  if(drag.moved<6){
+    const r=cv.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,cam);
+    const hit=ray.intersectObjects(items.map(i=>i.g),true)[0];
+    if(hit&&mode==="browse"){const i=hit.object.userData.i;if(i===act)openInspect();else go(i)}
+  }else if(drag.on){drag.on=false;stopSweep();const i=Math.max(0,Math.min(N-1,Math.round(drag.x/SP)));if(i!==act)setAct(i)}
+}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+let wl=0;
+cv.addEventListener("wheel",e=>{e.preventDefault();if(mode!=="browse")return;const n=performance.now();if(n-wl<450)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<8)return;wl=n;go(act+(d>0?1:-1))},{passive:false});
+
+(async()=>{try{
+  setP(5,"Downloading model…");
+  const r=await fetch("waistcoat.glb");if(!r.ok)throw new Error("waistcoat.glb not found");
+  const total=+r.headers.get("content-length")||1300000,rd=r.body.getReader(),ch=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;
+    const f=Math.min(1,got/total);setP(5+f*40,"Downloading model… "+Math.round(f*100)+"%")}
+  const buf=await new Blob(ch).arrayBuffer();setP(46,"Unpacking the model…");await tick();
+  initGL(buf);
+}catch(err){fail(err)}})();
+</script>
+</body>
+</html>
